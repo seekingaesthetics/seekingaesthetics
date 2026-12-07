@@ -28,7 +28,9 @@ function money(v) {
 function num(v) { return typeof v === "number" ? v.toLocaleString("en-US") : String(v ?? ""); }
 function isPaid(s) { return s.listing === "paid"; }
 function schoolUrl(s) { return "school.html#" + encodeURIComponent(s.slug); }
-function where(s) { return [s.city, s.state].filter(Boolean).join(", "); }
+/* A school with several campuses lists its cities in one City cell, separated by commas. */
+function cities(s) { return String(s.city || "").split(/[,;]/).map(c => c.trim()).filter(Boolean); }
+function where(s) { const c = cities(s).join(" · "); return [c, s.state].filter(Boolean).join(", "); }
 function programNames(s) { return (s.programs || []).map(p => p.name).filter(Boolean).join(", "); }
 
 /* What a paid card summarizes from its programs */
@@ -130,11 +132,10 @@ const SEARCH_KEY = "sa_search";
 function matchesPlace(s, q) {
   q = q.toLowerCase().replace(/[^a-z0-9 ,.]/g, " ").replace(/\s+/g, " ").trim();
   if (!q) return true;
-  const city = (s.city || "").toLowerCase();
   const code = (s.state || "").toLowerCase();
   const stateName = (STATES[s.state] || "").toLowerCase();
   const words = q.split(/[ ,]+/).filter(Boolean);
-  if (city && (q.includes(city) || city.includes(q))) return true;
+  if (cities(s).some(c => { c = c.toLowerCase(); return q.includes(c) || c.includes(q); })) return true;
   if (stateName && q.includes(stateName)) return true;
   if (code && words.includes(code)) return true;
   // typed only a city we have none in, plus a state: fall back to the state
@@ -362,7 +363,7 @@ function freeHTML(s, similar) {
       ${similar.map(o => `<a class="mini" href="${schoolUrl(o)}">
         ${(o.photos || [])[0] ? `<img src="${esc(o.photos[0])}" alt="" loading="lazy">` : ""}
         <span class="t"><span class="k">Featured</span><b>${esc(o.name)}</b>
-        <small>${esc(o.city)} · Tuition from ${esc(tuitionFrom(o))}</small>
+        <small>${esc(cities(o).join(" · "))} · Tuition from ${esc(tuitionFrom(o))}</small>
         <small>${o.openHouse ? "Open house " + esc(o.openHouse.date) : "Next start " + esc(nextStart(o))}${o.aid && o.aid !== "Not offered" ? " · " + esc(o.aid === "Accepted" ? "Aid accepted" : o.aid) : ""}</small></span>
       </a>`).join("")}</section>` : ""}
     <div class="notlisted">
@@ -380,10 +381,11 @@ function freeHTML(s, similar) {
   </div>`;
 }
 
+function sharesCity(a, b) { const bc = cities(b); return cities(a).some(c => bc.includes(c)); }
 /* Featured schools a student might like instead: same city first, then same state. */
 function similarTo(s, all) {
   return all.filter(o => isPaid(o) && o.id !== s.id && o.state === s.state)
-    .sort((a, b) => (b.city === s.city) - (a.city === s.city) || a.name.localeCompare(b.name))
+    .sort((a, b) => sharesCity(b, s) - sharesCity(a, s) || a.name.localeCompare(b.name))
     .slice(0, 2);
 }
 
@@ -572,7 +574,7 @@ async function initHome() {
   const feat = $("#featured");
   if (paid.length) { $("#featuredGrid").innerHTML = paid.map(homeCard).join(""); feat.hidden = false; }
   const counts = {};
-  data.schools.forEach(s => { const k = `${s.city}|${s.state}`; counts[k] = (counts[k] || 0) + 1; });
+  data.schools.forEach(s => cities(s).forEach(c => { const k = `${c}|${s.state}`; counts[k] = (counts[k] || 0) + 1; }));
   const cities = Object.entries(counts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 6);
   $("#cityGrid").innerHTML = cities.map(([k, n]) => {
     const [city, st] = k.split("|");
