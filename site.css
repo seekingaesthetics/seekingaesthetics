@@ -302,3 +302,7 @@ table.cmp{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
 .next3 > div::before{content:counter(n);flex:none;width:30px;height:30px;border-radius:50%;background:var(--plum);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
 .next3 b{display:block}
 .next3 span{color:var(--ebony);font-size:14px}
+
+/* Request info: 18+ question */
+.ask18{border:0;padding:0;margin:0;flex-direction:row;flex-wrap:wrap;gap:6px 18px}
+.ask18 legend{font-size:12px;font-weight:600;color:var(--plum);padding:0;margin-bottom:4px;width:100%}

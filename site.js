@@ -4,8 +4,9 @@ const CONFIG = {
   // Google Analytics 4 Measurement ID, e.g. "G-ABC123XYZ". Leave "" to turn tracking off.
   GA_ID: "",
   // Make.com webhook URLs (or Formspree form URLs). Leave "" and forms show a "preview only" note.
-  REQUEST_INFO_ENDPOINT: "",
-  NOTIFY_SCHOOL_ENDPOINT: "",
+  // Both go to the Make scenario "Seeking Aesthetics inquiries", which saves each one in the Airtable Inquiries table.
+  REQUEST_INFO_ENDPOINT: "https://hook.us2.make.com/tou4m71bvwdk1i4m5cokhf216xz7ppci",
+  NOTIFY_SCHOOL_ENDPOINT: "https://hook.us2.make.com/tou4m71bvwdk1i4m5cokhf216xz7ppci",
   // Where "Claim this listing" goes. The school name is added to the link.
   CLAIM_URL: "academy-inquiry.html",
   // Public school data. Rebuilt from Airtable by the nightly GitHub Action.
@@ -84,7 +85,8 @@ function track(event, school, extra = {}) {
 
 /* ---------- forms ---------- */
 async function send(endpoint, fields) {
-  if (!endpoint) return "preview";
+  // Previews can't reach Make; only the real website sends.
+  if (!endpoint || !isLiveSite()) return "preview";
   const body = new URLSearchParams(fields);
   // "no-cors" lets the form post to Make or Formspree from any page; the reply is not readable, so a network error is the only failure we can see.
   await fetch(endpoint, { method: "POST", mode: "no-cors", body });
@@ -327,6 +329,13 @@ function paidHTML(s) {
         ${progs.map(pr => `<option>${esc(pr.name)}</option>`).join("")}
         ${s.openHouse ? `<option value="Open house visit">Open house visit</option>` : ""}
         <option>Not sure yet</option></select></div>
+      <div class="field"><label for="rqStart">Preferred start</label><select id="rqStart" name="preferred_start">
+        <option>As soon as possible</option><option>In 1 to 3 months</option><option>In 3 to 6 months</option>
+        <option>Later than 6 months</option><option selected>Not sure yet</option></select></div>
+      <fieldset class="field ask18"><legend>Are you 18 or older?</legend>
+        <label class="tick"><input type="radio" name="adult" value="Yes"> Yes</label>
+        <label class="tick"><input type="radio" name="adult" value="No"> No</label></fieldset>
+      <label class="tick"><input type="checkbox" id="rqConsent" name="consent" value="true"> I agree to share my info with this school</label>
       <div class="hp" aria-hidden="true"><label for="rqWebsite">Leave this empty</label><input id="rqWebsite" name="website_hp" tabindex="-1" autocomplete="off"></div>
       <p class="err" id="rqErr" hidden></p>
       <button class="btn" type="submit" id="rqSend">Send request</button>
@@ -443,17 +452,21 @@ async function initListing() {
       let msg = "";
       if (!name) msg = "Enter your name.";
       else if (!validContact(contact)) msg = "Enter an email address or a 10-digit phone number.";
+      else if (!form.querySelector("[name=adult]:checked")) msg = "Tell us whether you're 18 or older.";
+      else if (!$("#rqConsent").checked) msg = "Check the box to agree to share your info with this school.";
       err.textContent = msg; err.hidden = !msg;
       if (msg) return;
       if ($("#rqWebsite").value) return; // spam bot filled the hidden field
       $("#rqSend").disabled = true;
       try {
         const r = await send(CONFIG.REQUEST_INFO_ENDPOINT, {
-          type: "request_info", school_id: s.id, school_name: s.name, program: $("#rqProgram").value,
-          name, contact, page: location.href, sent_at: new Date().toISOString()
+          type: "Request info", student_name: name, contact, school_name: s.name, school_id: s.id,
+          program: $("#rqProgram").value, preferred_start: $("#rqStart").value,
+          adult: form.querySelector("[name=adult]:checked").value, consent: "true",
+          page: location.href, sent_at: new Date().toISOString()
         });
         track("request_info_sent", s, { program: $("#rqProgram").value });
-        form.querySelectorAll(".field, #rqSend").forEach(el => el.hidden = true);
+        form.querySelectorAll(".field, .tick, #rqSend").forEach(el => el.hidden = true);
         $("#rqDone").innerHTML = r === "preview"
           ? `<b>Preview only.</b> On the live site this goes straight to ${esc(s.name)}'s admissions team.`
           : `<b>Sent.</b> ${esc(s.name)} will contact you soon.`;
@@ -488,8 +501,8 @@ async function initListing() {
       $("#nfSend").disabled = true;
       try {
         const r = await send(CONFIG.NOTIFY_SCHOOL_ENDPOINT, {
-          type: "notify_school", school_id: s.id, school_name: s.name, school_city: s.city, school_state: s.state,
-          email, page: location.href, sent_at: new Date().toISOString()
+          type: "Notify the school", contact: email, school_name: s.name, school_id: s.id,
+          page: location.href, sent_at: new Date().toISOString()
         });
         box.querySelectorAll(".field, #nfSend").forEach(el => el.hidden = true);
         $("#nfDone").innerHTML = r === "preview"
