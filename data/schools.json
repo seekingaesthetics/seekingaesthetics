@@ -3,6 +3,339 @@
   "generated": "2026-12-30",
   "schools": [
     {
+      "id": "rec0Xs7nf0TO7eYkW",
+      "slug": "southwest-technical-college",
+      "name": "Southwest Technical College",
+      "city": "Cedar City",
+      "state": "UT",
+      "listing": "free",
+      "formats": [
+        "In person"
+      ],
+      "website": "https://stech.edu/programs/master-esthetician/",
+      "programs": [
+        {
+          "name": "Master Esthetics"
+        }
+      ]
+    },
+    {
+      "id": "rec3kgb7PIVkkvSLR",
+      "slug": "paul-mitchell-the-school",
+      "name": "Paul Mitchell The School",
+      "city": "Logan, Provo, Salt Lake City",
+      "state": "UT",
+      "listing": "free",
+      "formats": [
+        "In person",
+        "Hybrid"
+      ],
+      "website": "https://paulmitchell.edu",
+      "programs": [
+        {
+          "name": "Master Esthetics"
+        },
+        {
+          "name": "Lash and Brow"
+        },
+        {
+          "name": "Makeup Artistry"
+        }
+      ]
+    },
+    {
+      "id": "rec59iAohRPGEWByW",
+      "slug": "pia-institute-and-spa",
+      "name": "PIA Institute & Spa",
+      "city": "Pleasant Grove",
+      "state": "UT",
+      "listing": "free",
+      "formats": [
+        "In person"
+      ],
+      "website": "https://pia-institute.com",
+      "programs": [
+        {
+          "name": "Master Esthetics"
+        },
+        {
+          "name": "Lash and Brow"
+        },
+        {
+          "name": "Permanent Cosmetics"
+        },
+        {
+          "name": "Continuing Education"
+        }
+      ]
+    },
+    {
+      "id": "rec5TerxvOf67rTqx",
+      "slug": "renaissance-academie",
+      "name": "Renaissance Academie",
+      "city": "Provo",
+      "state": "UT",
+      "listing": "free",
+      "formats": [
+        "In person",
+        "Hybrid"
+      ],
+      "website": "https://www.race.edu",
+      "programs": [
+        {
+          "name": "Esthetics"
+        },
+        {
+          "name": "Lash and Brow"
+        }
+      ]
+    },
+    {
+      "id": "recDIGUwO7QSwgipK",
+      "slug": "skinworks-school-of-advanced-skincare",
+      "name": "Skinworks School of Advanced Skincare",
+      "city": "South Salt Lake",
+      "state": "UT",
+      "listing": "free",
+      "formats": [
+        "In person",
+        "Hybrid"
+      ],
+      "website": "https://skinworks.edu",
+      "programs": [
+        {
+          "name": "Master Esthetics"
+        },
+        {
+          "name": "Lash and Brow"
+        }
+      ]
+    },
+    {
+      "id": "recDjVJ891gzMC5Pn",
+      "slug": "cameo-college-of-essential-beauty",
+      "name": "Cameo College of Essential Beauty",
+      "city": "Murray",
+      "state": "UT",
+      "listing": "free",
+      "formats": [
+        "In person",
+        "Hybrid"
+      ],
+      "website": "https://cameocollege.com",
+      "programs": [
+        {
+          "name": "Master Medical Esthetics"
+        },
+        {
+          "name": "Esthetics"
+        },
+        {
+          "name": "Lash and Brow"
+        },
+        {
+          "name": "Laser"
+        },
+        {
+          "name": "Electrology"
+        }
+      ]
+    },
+    {
+      "id": "recH9NpH3ypsadrRs",
+      "slug": "the-skin-institute",
+      "name": "The Skin Institute",
+      "city": "St. George",
+      "state": "UT",
+      "listing": "free",
+      "formats": [
+        "In person"
+      ],
+      "website": "https://theskininstitute.org",
+      "programs": [
+        {
+          "name": "Master Esthetics"
+        },
+        {
+          "name": "Lash and Brow"
+        }
+      ]
+    },
+    {
+      "id": "recJlMh4p4OYrS9xu",
+      "slug": "mandalyn-academy",
+      "name": "Mandalyn Academy",
+      "city": "American Fork",
+      "state": "UT",
+      "listing": "free",
+      "formats": [
+        "In person"
+      ],
+      "website": "https://mandalynacademy.com",
+      "programs": [
+        {
+          "name": "Master Esthetics"
+        },
+        {
+          "name": "Esthetics"
+        },
+        {
+          "name": "Lash and Brow"
+        },
+        {
+          "name": "Instructor Training"
+        }
+      ]
+    },
+    {
+      "id": "recUeLQA0YAgtaNMu",
+      "slug": "nima-institute-national-institute-of-medical-aesthetics",
+      "name": "NIMA Institute (National Institute of Medical Aesthetics)",
+      "city": "South Jordan",
+      "state": "UT",
+      "listing": "free",
+      "formats": [
+        "In person",
+        "Hybrid",
+        "Online"
+      ],
+      "website": "https://www.nima.edu",
+      "programs": [
+        {
+          "name": "Master Esthetics"
+        },
+        {
+          "name": "Laser"
+        },
+        {
+          "name": "Teeth Whitening"
+        }
+      ]
+    },
+    {
+      "id": "recbyMHFxoF9QemTX",
+      "slug": "skin-science-institute",
+      "name": "Skin Science Institute",
+      "city": "Sandy, Orem",
+      "state": "UT",
+      "listing": "free",
+      "formats": [
+        "In person"
+      ],
+      "website": "https://skinscienceinstitute.com",
+      "programs": [
+        {
+          "name": "Master Esthetics"
+        },
+        {
+          "name": "Esthetics"
+        }
+      ]
+    },
+    {
+      "id": "recdn0TaagjKWS05Q",
+      "slug": "bonnie-joseph-academy",
+      "name": "Bonnie Joseph Academy",
+      "city": "Heber City",
+      "state": "UT",
+      "listing": "free",
+      "formats": [
+        "In person",
+        "Hybrid"
+      ],
+      "website": "https://bonniejosephacademy.edu",
+      "programs": [
+        {
+          "name": "Master Esthetics"
+        },
+        {
+          "name": "Esthetics"
+        }
+      ]
+    },
+    {
+      "id": "rech6jAO2cYINUFgB",
+      "slug": "bridgerland-technical-college",
+      "name": "Bridgerland Technical College",
+      "city": "Brigham City",
+      "state": "UT",
+      "listing": "free",
+      "formats": [
+        "In person"
+      ],
+      "website": "https://btech.edu/?p=19196",
+      "programs": [
+        {
+          "name": "Master Esthetics"
+        }
+      ]
+    },
+    {
+      "id": "reciYCMXOF4X7Pzrz",
+      "slug": "esteem-academy-of-beauty",
+      "name": "Esteem Academy of Beauty",
+      "city": "South Ogden",
+      "state": "UT",
+      "listing": "free",
+      "formats": [
+        "In person"
+      ],
+      "website": "https://esteem-academy.com/master-esthetician/",
+      "programs": [
+        {
+          "name": "Master Esthetics"
+        },
+        {
+          "name": "Lash and Brow"
+        }
+      ]
+    },
+    {
+      "id": "recnR5xTVI9JpDsCw",
+      "slug": "collectiv-academy",
+      "name": "Collectiv Academy",
+      "city": "Sandy",
+      "state": "UT",
+      "listing": "free",
+      "formats": [
+        "In person",
+        "Hybrid"
+      ],
+      "website": "https://collectivacademy.com",
+      "programs": [
+        {
+          "name": "Esthetics"
+        }
+      ]
+    },
+    {
+      "id": "recp7qboSL6Lb1knC",
+      "slug": "beauty-brand-academy",
+      "name": "Beauty Brand Academy",
+      "city": "Salt Lake City",
+      "state": "UT",
+      "listing": "free",
+      "formats": [
+        "In person",
+        "Hybrid"
+      ],
+      "website": "https://beautybrandacademy.org",
+      "programs": [
+        {
+          "name": "Master Esthetics"
+        },
+        {
+          "name": "Esthetics"
+        },
+        {
+          "name": "Lash and Brow"
+        },
+        {
+          "name": "Instructor Training"
+        }
+      ]
+    },
+    {
       "id": "recptYT1DWjvc7wvg",
       "slug": "acaydia-school-of-aesthetics",
       "name": "Acaydia School of Aesthetics",
@@ -20,6 +353,182 @@
         },
         {
           "name": "Nail Tech"
+        }
+      ]
+    },
+    {
+      "id": "recsJX8UNL1TWSEkF",
+      "slug": "taylor-andrews-academy",
+      "name": "Taylor Andrews Academy",
+      "city": "Provo, St. George, West Jordan",
+      "state": "UT",
+      "listing": "free",
+      "formats": [
+        "In person",
+        "Hybrid"
+      ],
+      "website": "https://taylorandrew.com",
+      "programs": [
+        {
+          "name": "Master Esthetics"
+        },
+        {
+          "name": "Lash and Brow"
+        },
+        {
+          "name": "Makeup Artistry"
+        }
+      ]
+    },
+    {
+      "id": "recsqDaExy42hvFT1",
+      "slug": "davis-technical-college",
+      "name": "Davis Technical College",
+      "city": "Kaysville",
+      "state": "UT",
+      "listing": "free",
+      "formats": [
+        "In person"
+      ],
+      "website": "https://davistech.edu/programs/master-esthetician",
+      "programs": [
+        {
+          "name": "Master Esthetics"
+        }
+      ]
+    },
+    {
+      "id": "recsrDm6ky3I4tPSs",
+      "slug": "avalon-institute",
+      "name": "Avalon Institute",
+      "city": "Layton",
+      "state": "UT",
+      "listing": "free",
+      "formats": [
+        "In person",
+        "Hybrid"
+      ],
+      "website": "https://avalon.edu/location/layton-ut",
+      "programs": [
+        {
+          "name": "Master Esthetics"
+        }
+      ]
+    },
+    {
+      "id": "rectYBSX6F8KOQmZ0",
+      "slug": "inspire-greatness-aveda-institute",
+      "name": "Inspire Greatness Aveda Institute",
+      "city": "Provo",
+      "state": "UT",
+      "listing": "free",
+      "formats": [
+        "In person"
+      ],
+      "website": "https://avedainspiregreatness.com",
+      "programs": [
+        {
+          "name": "Master Esthetics"
+        },
+        {
+          "name": "Esthetics"
+        }
+      ]
+    },
+    {
+      "id": "reculhQDZ6GJqlrLH",
+      "slug": "forever-beauty-academy",
+      "name": "Forever Beauty Academy",
+      "city": "West Jordan",
+      "state": "UT",
+      "listing": "free",
+      "formats": [
+        "In person",
+        "Hybrid"
+      ],
+      "website": "https://foreverbeautyacademy.org",
+      "programs": [
+        {
+          "name": "Master Esthetics"
+        },
+        {
+          "name": "Esthetics"
+        },
+        {
+          "name": "Lash and Brow"
+        },
+        {
+          "name": "Permanent Cosmetics"
+        },
+        {
+          "name": "Injector Training"
+        }
+      ]
+    },
+    {
+      "id": "recuy4dZiwXVeshQW",
+      "slug": "pl-beauty-academy",
+      "name": "PL Beauty Academy",
+      "city": "West Valley City",
+      "state": "UT",
+      "listing": "free",
+      "formats": [
+        "In person"
+      ],
+      "website": "https://plbeautyacademy.com",
+      "programs": [
+        {
+          "name": "Lash and Brow"
+        }
+      ]
+    },
+    {
+      "id": "recvsl3NjhU90njvi",
+      "slug": "elite-esthetics-academy",
+      "name": "Elite Esthetics Academy",
+      "city": "Draper",
+      "state": "UT",
+      "listing": "free",
+      "formats": [
+        "In person",
+        "Hybrid"
+      ],
+      "website": "https://eliteestheticsa.com",
+      "programs": [
+        {
+          "name": "Master Esthetics"
+        },
+        {
+          "name": "Lash and Brow"
+        },
+        {
+          "name": "Instructor Training"
+        }
+      ]
+    },
+    {
+      "id": "recvvAkXURDJxTOLu",
+      "slug": "top-nails-and-hair-beauty-school",
+      "name": "Top Nails & Hair Beauty School",
+      "city": "Taylorsville",
+      "state": "UT",
+      "listing": "free",
+      "formats": [
+        "In person"
+      ],
+      "website": "https://www.topbeautyschoolutah.com",
+      "programs": [
+        {
+          "name": "Master Esthetics"
+        },
+        {
+          "name": "Esthetics"
+        },
+        {
+          "name": "Lash and Brow"
+        },
+        {
+          "name": "Permanent Cosmetics"
         }
       ]
     }
