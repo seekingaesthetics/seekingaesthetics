@@ -8,7 +8,7 @@ Airtable (Admissions email, Private notes, billing, plan price) never leaves Air
 Free schools get only name, city, state, formats, website and program names,
 even if other fields are filled in.
 """
-import io, json, os, re, sys, urllib.parse, urllib.request
+import html, io, json, os, re, shutil, sys, urllib.parse, urllib.request
 from datetime import date
 
 TOKEN = os.environ.get("AIRTABLE_TOKEN", "").strip()
@@ -105,6 +105,8 @@ for p in programs_raw:
             "hours": hours(f.get("Hours")),
             "schedule": text(f.get("Schedule")),
             "nextStart": text(f.get("Next start")),
+            "liveModels": text(f.get("Live model policy")),
+            "ratio": text(f.get("Class ratio")),
         })
 
 os.makedirs(PHOTO_DIR, exist_ok=True)
@@ -170,3 +172,40 @@ with open(OUT, "w") as fh:
     json.dump({"sample": False, "generated": date.today().isoformat(), "schools": out}, fh, indent=2, ensure_ascii=False)
     fh.write("\n")
 print(f"Wrote {OUT}.")
+
+# ---------- one page per school: seekingaesthetics.com/schools/school-name/ ----------
+SITE = "https://seekingaesthetics.com"
+PAGES_DIR = "schools"
+template = open("school.html", encoding="utf-8").read()
+shutil.rmtree(PAGES_DIR, ignore_errors=True)
+for s in out:
+    e = html.escape
+    where = " · ".join(c.strip() for c in s["city"].split(",") if c.strip())
+    where = f"{where}, {s['state']}" if s["state"] else where
+    progs = ", ".join(p["name"] for p in s["programs"] if p.get("name"))
+    desc = f"{s['name']} in {where}." + (f" Programs: {progs}." if progs else "") + " Compare aesthetics schools on Seeking Aesthetics."
+    url = f"{SITE}/{PAGES_DIR}/{s['slug']}/"
+    page = template.replace("<head>", '<head>\n<base href="/">', 1)
+    page = page.replace("<title>School | Seeking Aesthetics</title>", f"<title>{e(s['name'])} | Seeking Aesthetics</title>", 1)
+    page = page.replace('<meta name="description" content="Aesthetics school details on Seeking Aesthetics.">',
+        f'<meta name="description" content="{e(desc)}">\n<link rel="canonical" href="{url}">\n'
+        f'<meta property="og:title" content="{e(s["name"])}">\n<meta property="og:description" content="{e(desc)}">\n'
+        f'<meta property="og:url" content="{url}">', 1)
+    # what search engines see before the page script runs
+    page = page.replace('<div id="listing"><p class="loading">Loading school…</p></div>',
+        f'<div id="listing"><div class="wrap narrow"><h1>{e(s["name"])}</h1><p>{e(where)}'
+        + (f" · {e(progs)}" if progs else "") + '</p><p class="loading">Loading school…</p></div></div>', 1)
+    os.makedirs(f"{PAGES_DIR}/{s['slug']}", exist_ok=True)
+    with open(f"{PAGES_DIR}/{s['slug']}/index.html", "w", encoding="utf-8") as fh:
+        fh.write(page)
+print(f"Wrote {len(out)} school pages.")
+
+main_pages = ["", "schools.html", "academy-inquiry.html", "about.html", "contact.html", "articles.html", "careers.html"]
+today = date.today().isoformat()
+urls = [f"{SITE}/{p}" for p in main_pages] + [f"{SITE}/{PAGES_DIR}/{s['slug']}/" for s in out]
+with open("sitemap.xml", "w", encoding="utf-8") as fh:
+    fh.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+    for u in urls:
+        fh.write(f"  <url><loc>{html.escape(u)}</loc><lastmod>{today}</lastmod></url>\n")
+    fh.write("</urlset>\n")
+print(f"Wrote sitemap.xml with {len(urls)} pages.")

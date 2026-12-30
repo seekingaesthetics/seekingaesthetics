@@ -28,7 +28,20 @@ function money(v) {
 }
 function num(v) { return typeof v === "number" ? v.toLocaleString("en-US") : String(v ?? ""); }
 function isPaid(s) { return s.listing === "paid"; }
-function schoolUrl(s) { return "school.html#" + encodeURIComponent(s.slug); }
+/* On the real site each school has its own page, /schools/school-name/. Previews use school.html#school-name. */
+function cleanUrls() { return /^(www\.)?seekingaesthetics\.com$/.test(location.hostname); }
+function schoolUrl(s) { return cleanUrls() ? "/schools/" + encodeURIComponent(s.slug) + "/" : "school.html#" + encodeURIComponent(s.slug); }
+/* Every link out to a school's website carries utm_source so the school sees the visit came from us. */
+function withUtm(url) {
+  try { const u = new URL(url); u.searchParams.set("utm_source", "seekingaesthetics"); return u.toString(); }
+  catch (e) { return url; }
+}
+function websiteLink(s, cls) {
+  return s.website ? `<a class="${cls}" href="${esc(withUtm(s.website))}" target="_blank" rel="noopener" data-website="${esc(s.id)}">Website</a>` : "";
+}
+function fixLink(s) {
+  return `<p class="fixlink"><a href="contact.html?about=correction&amp;school=${encodeURIComponent(s.name)}">Request a correction or removal</a></p>`;
+}
 /* A school with several campuses lists its cities in one City cell, separated by commas. */
 function cities(s) { return String(s.city || "").split(/[,;]/).map(c => c.trim()).filter(Boolean); }
 function where(s) { const c = cities(s).join(" · "); return [c, s.state].filter(Boolean).join(", "); }
@@ -277,7 +290,8 @@ async function initResults() {
    ========================================================= */
 function slugFromUrl() {
   const q = new URLSearchParams(location.search).get("s");
-  return decodeURIComponent((q || location.hash.slice(1) || "").trim());
+  const m = location.pathname.match(/\/schools\/([^/]+)\/?$/);
+  return decodeURIComponent((q || (m && m[1]) || location.hash.slice(1) || "").trim());
 }
 
 function paidHTML(s) {
@@ -302,6 +316,7 @@ function paidHTML(s) {
     <div class="btnrow">
       <button class="btn grow" type="button" id="goRequest">Request info</button>
       <button class="btn line" type="button" id="cmpBtn" aria-pressed="false">Compare</button>
+      ${websiteLink(s, "btn line")}
     </div>
     ${progs.length ? `<section class="programs"><p class="label">Programs</p><div class="list">
       ${progs.map(pr => `<div class="card"><h3>${esc(pr.name)}</h3><div class="pfacts">
@@ -309,6 +324,8 @@ function paidHTML(s) {
         <div><span>Length</span><strong>${typeof pr.hours === "number" ? num(pr.hours) + " hours" : esc(pr.hours || "Ask the school")}</strong></div>
         <div><span>Schedule</span><strong>${esc(pr.schedule || "Ask the school")}</strong></div>
         <div><span>Next start</span><strong>${esc(pr.nextStart || "Ask the school")}</strong></div>
+        <div><span>Live models</span><strong>${esc(pr.liveModels || "Ask the school")}</strong></div>
+        <div><span>Class ratio</span><strong>${esc(pr.ratio || "Ask the school")}</strong></div>
       </div></div>`).join("")}
     </div></section>` : ""}
     ${s.openHouse ? `<section class="openhouse"><p class="label">Open house</p>
@@ -341,7 +358,8 @@ function paidHTML(s) {
       <button class="btn" type="submit" id="rqSend">Send request</button>
       <div class="done" id="rqDone" hidden></div>
     </form>
-    <p class="fine">Details provided by the school. Schools are responsible for verifying their own licensing and compliance.</p>
+    <p class="fine">Details provided by the school. Schools are responsible for verifying their own licensing, scope of practice and compliance.</p>
+    ${fixLink(s)}
   </div>`;
 }
 
@@ -356,7 +374,7 @@ function freeHTML(s, similar) {
     </div>
     <div class="btnrow">
       <button class="btn grow" type="button" id="askBtn" aria-expanded="false" aria-controls="notifyBox">Request info</button>
-      ${s.website ? `<a class="btn line" href="${esc(s.website)}" target="_blank" rel="noopener nofollow">Website</a>` : ""}
+      ${websiteLink(s, "btn line")}
     </div>
     <form class="boxed" id="notifyBox" hidden novalidate>
       <b style="font-size:15px">This school isn't taking inquiries on Seeking Aesthetics yet.</b>
@@ -386,7 +404,8 @@ function freeHTML(s, similar) {
       <h2>Students are looking. Make sure they can reach you.</h2>
       <a href="${esc(CONFIG.CLAIM_URL)}?school=${encodeURIComponent(s.name)}" id="claimLink">Claim this listing</a>
     </section>
-    <p class="fine">Schools are responsible for verifying their own licensing and compliance.</p>
+    <p class="fine">Schools are responsible for verifying their own licensing, scope of practice and compliance.</p>
+    ${fixLink(s)}
   </div>`;
 }
 
@@ -516,6 +535,10 @@ async function initListing() {
     });
   }
 
+  out.addEventListener("click", e => {
+    const w = e.target.closest("[data-website]");
+    if (w) track("website_click", data.schools.find(x => x.id === w.dataset.website), { link_url: w.href });
+  });
   window.addEventListener("hashchange", show);
   show();
 }
@@ -588,8 +611,8 @@ async function initHome() {
   if (paid.length) { $("#featuredGrid").innerHTML = paid.map(homeCard).join(""); feat.hidden = false; }
   const counts = {};
   data.schools.forEach(s => cities(s).forEach(c => { const k = `${c}|${s.state}`; counts[k] = (counts[k] || 0) + 1; }));
-  const cities = Object.entries(counts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 6);
-  $("#cityGrid").innerHTML = cities.map(([k, n]) => {
+  const topCities = Object.entries(counts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 6);
+  $("#cityGrid").innerHTML = topCities.map(([k, n]) => {
     const [city, st] = k.split("|");
     return `<button class="city" type="button" data-city="${esc(city + ", " + st)}"><b>${esc(city)}</b><small>${n} school${n === 1 ? "" : "s"}</small></button>`;
   }).join("");
@@ -598,6 +621,18 @@ async function initHome() {
     store.set(SEARCH_KEY, { q: b.dataset.city, formats: [] });
     location.href = "schools.html";
   });
+}
+
+/* "Request a correction or removal" opens the contact form already filled in */
+function prefillContact() {
+  const q = new URLSearchParams(location.search);
+  if (q.get("about") !== "correction") return;
+  const school = q.get("school") || "";
+  const who = document.getElementById("ctWho"), msg = document.getElementById("ctMsg");
+  const subj = document.querySelector("#contactForm [name=_subject]");
+  if (who) who.value = "Correction or removal request";
+  if (msg && !msg.value) msg.value = `Listing: ${school}\nPlease correct or remove: `;
+  if (subj) subj.value = `Correction or removal: ${school}`;
 }
 
 /* Claim links carry the school name into the list-your-school form */

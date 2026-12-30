@@ -59,6 +59,7 @@
           <option>Parent or family member</option>
           <option>School or instructor</option>
           <option>Brand or sponsor</option>
+          <option>Correction or removal request</option>
           <option>Something else</option>
         </select></div>
       <div class="field"><label for="ctMsg">Message</label><textarea id="ctMsg" name="message" rows="5" maxlength="2000" required></textarea></div>
@@ -105,13 +106,14 @@
   </div>
 </footer>
 <div class="footer-bottom">
-  <p style="font-size:11px;opacity:.65;max-width:640px;margin:0 auto 8px;">Seeking Aesthetics is a directory of aesthetics education, not a school. Schools post their own information and are responsible for their own licensing, approvals and compliance. Confirm details with the school before you enroll.</p>
+  <p style="font-size:11px;opacity:.65;max-width:640px;margin:0 auto 8px;">Seeking Aesthetics is a directory of aesthetics education, not a school. Schools post their own information. Schools are responsible for verifying their own licensing, scope of practice and compliance. Confirm details with the school before you enroll.</p>
   <p>© 2026 Seeking Aesthetics. All rights reserved.</p>
   <p>Built for Utah's aesthetics students and schools.</p>
 </div>
 
 <script src="site.js"></script>
-<script>wireForm("contactForm", "https://formspree.io/f/xlgoggve", f => {
+<script>prefillContact();
+wireForm("contactForm", "https://formspree.io/f/xlgoggve", f => {
   if (!f.first_name.value.trim() || !f.last_name.value.trim()) return "Enter your first and last name.";
   if (!needEmail(f)) return "Enter an email address, like you@email.com.";
   if (!f.message.value.trim()) return "Write a short message.";

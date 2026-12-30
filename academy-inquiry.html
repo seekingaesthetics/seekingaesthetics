@@ -40,41 +40,53 @@
 <section class="phead"><div class="wrap">
   <p class="label">For schools and trainers</p>
   <h1>Students are looking. Make sure they can reach you.</h1>
-  <p>Add your school, or claim the listing we built from public information. Melissa personally reviews every school and replies by email, usually within one business day.</p>
+  <p>Add your school, or claim the listing we built from public information. Melissa personally builds and reviews every profile, so there's nothing for you to log in to or maintain.</p>
 </div></section>
+
 <div class="wrap cbody">
+  <section>
+    <h2 class="sh">Why list with us</h2>
+    <div class="why">
+      <div><b>Found by the right students</b><span>Students search by city and by format: in person, hybrid or online. Your school shows up where they're already looking.</span></div>
+      <div><b>Inquiries go straight to admissions</b><span>Each request arrives with the student's name, contact, program and preferred start date, sent to the admissions email you choose.</span></div>
+      <div><b>A profile that answers the real questions</b><span>Featured listings show photos, tuition, hours, schedules, live model policy, class ratio, open houses and a section written for parents.</span></div>
+      <div><b>A report every month</b><span>See how many students viewed your listing, asked for info, compared you with other schools and clicked through to your website.</span></div>
+    </div>
+  </section>
+
   <div class="two">
     <form class="panel form" id="listForm" novalidate>
       <h2>Tell us about your school</h2>
+      <p>Takes about 2 minutes. Skip anything you don't have handy.</p>
       <input type="hidden" name="_subject" value="School listing request: Seeking Aesthetics">
       <input type="hidden" name="form" value="list_or_claim_school">
-      <div class="field"><label for="lsSchool">School or business name</label><input id="lsSchool" name="school_name" autocomplete="organization" required></div>
-      <label class="tick"><input type="checkbox" id="lsClaim" name="claiming_existing_listing" value="yes"> My school already has a listing on Seeking Aesthetics and I want to claim it</label>
+      <div class="field"><label for="lsSchool">School name</label><input id="lsSchool" name="school_name" autocomplete="organization" required></div>
+      <label class="tick"><input type="checkbox" id="lsClaim" name="claiming_existing_listing" value="yes"> My school already has a listing here and I want to claim it</label>
       <div class="row2">
         <div class="field"><label for="lsCity">City</label><input id="lsCity" name="city" autocomplete="address-level2" required></div>
         <div class="field"><label for="lsState">State</label><select id="lsState" name="state"><option>Utah</option><option>Arizona</option><option>Another state</option></select></div>
       </div>
-      <div class="field"><label for="lsSite">Website</label><input id="lsSite" name="website" type="url" placeholder="https://"></div>
-      <div class="row2">
-        <div class="field"><label for="lsName">Your name</label><input id="lsName" name="contact_name" autocomplete="name" required></div>
-        <div class="field"><label for="lsRole">Your role</label><input id="lsRole" name="role" placeholder="Owner, director, instructor"></div>
-      </div>
-      <div class="row2">
-        <div class="field"><label for="lsEmail">Work email</label><input id="lsEmail" name="email" type="email" autocomplete="email" required></div>
-        <div class="field"><label for="lsPhone">Phone</label><input id="lsPhone" name="phone" type="tel" autocomplete="tel"></div>
-      </div>
-      <fieldset class="checks"><legend>What do you offer?</legend>
-        <label><input type="checkbox" name="offers" value="Esthetics"> Esthetics</label>
-        <label><input type="checkbox" name="offers" value="Advanced esthetics"> Advanced esthetics</label>
-        <label><input type="checkbox" name="offers" value="Medical (RN / LPN / PA / NP)"> Medical (RN / LPN / PA / NP)</label>
-      </fieldset>
-      <fieldset class="checks"><legend>Formats</legend>
+      <div class="field"><label for="lsAdm">Admissions email</label><input id="lsAdm" name="admissions_email" type="email" autocomplete="email" placeholder="Where student inquiries should go" required></div>
+      <div class="field"><label for="lsLink">Program link</label><input id="lsLink" name="program_link" type="url" placeholder="https://"></div>
+      <fieldset class="checks"><legend>Format</legend>
         <label><input type="checkbox" name="formats" value="In person"> In person</label>
         <label><input type="checkbox" name="formats" value="Hybrid"> Hybrid</label>
         <label><input type="checkbox" name="formats" value="Online"> Online</label>
       </fieldset>
-      <div class="field"><label for="lsNote">Anything else we should know? (optional)</label><textarea id="lsNote" name="message" rows="3" maxlength="1000"></textarea></div>
-      <label class="tick"><input type="checkbox" id="lsAgree" name="confirms_authorized" value="yes"> I'm authorized to represent this school, and my school is responsible for its own licensing, approvals and compliance.</label>
+      <div class="row2">
+        <div class="field"><label for="lsLen">Program length</label><input id="lsLen" name="program_length" placeholder="e.g. 1,200 hours, 9 months"></div>
+        <div class="field"><label for="lsTui">Tuition</label><input id="lsTui" name="tuition" placeholder="e.g. $14,500 incl. kit"></div>
+      </div>
+      <div class="field"><label for="lsStart">Start dates</label><input id="lsStart" name="start_dates" placeholder="e.g. Feb 2, Apr 6, monthly"></div>
+      <div class="row2">
+        <div class="field"><label for="lsModels">Live model policy</label><input id="lsModels" name="live_model_policy" placeholder="e.g. Models provided, or bring your own"></div>
+        <div class="field"><label for="lsRatio">Class ratio</label><input id="lsRatio" name="class_ratio" placeholder="e.g. 1 instructor to 8 students"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="lsName">Your name</label><input id="lsName" name="contact_name" autocomplete="name" required></div>
+        <div class="field"><label for="lsEmail">Your email</label><input id="lsEmail" name="email" type="email" autocomplete="email" required></div>
+      </div>
+      <label class="tick"><input type="checkbox" id="lsAgree" name="confirms_authorized" value="yes"> I'm authorized to represent this school. My school is responsible for verifying its own licensing, scope of practice and compliance.</label>
       <div class="hp" aria-hidden="true"><label for="lsHp">Leave this empty</label><input id="lsHp" name="website_hp" tabindex="-1" autocomplete="off"></div>
       <p class="err" hidden></p>
       <button class="btn" type="submit" style="align-self:flex-start">Send to Melissa</button>
@@ -84,12 +96,32 @@
       <h2>What happens next</h2>
       <div class="next3">
         <div><div><b>Melissa reviews it</b><span>Usually within one business day.</span></div></div>
-        <div><div><b>You get an email</b><span>With next steps for your listing.</span></div></div>
-        <div><div><b>Students can reach you</b><span>Once your listing is live, inquiries go straight to you.</span></div></div>
+        <div><div><b>You get pricing and next steps</b><span>By email, after you submit. Pricing isn't posted publicly.</span></div></div>
+        <div><div><b>Students can reach you</b><span>Once your listing is live, inquiries go straight to your admissions email.</span></div></div>
       </div>
       <p>Questions first? Email <span class="copyline">hello@seekingaesthetics.com</span></p>
     </aside>
   </div>
+
+  <section class="report">
+    <h2 class="sh">Your monthly report</h2>
+    <p class="muted">Every listed school gets a short report by email each month. This sample shows the layout; the numbers are examples, not real results.</p>
+    <div class="rcard">
+      <div class="rhead"><b>Sample School of Aesthetics</b><span>Monthly report · example only</span></div>
+      <div class="rstats">
+        <div><strong>412</strong><span>Listing views</span></div>
+        <div><strong>18</strong><span>Info requests</span></div>
+        <div><strong>27</strong><span>Times compared</span></div>
+        <div><strong>64</strong><span>Website clicks</span></div>
+      </div>
+      <div class="rrows">
+        <div><span>Most-asked program</span><b>Master Esthetics</b></div>
+        <div><span>Preferred start</span><b>In 1 to 3 months</b></div>
+        <div><span>Top searches that found you</span><b>Provo, Orem, Hybrid</b></div>
+        <div><span>Students who asked to be notified</span><b>9</b></div>
+      </div>
+    </div>
+  </section>
 </div>
 </main>
 
@@ -121,7 +153,7 @@
   </div>
 </footer>
 <div class="footer-bottom">
-  <p style="font-size:11px;opacity:.65;max-width:640px;margin:0 auto 8px;">Seeking Aesthetics is a directory of aesthetics education, not a school. Schools post their own information and are responsible for their own licensing, approvals and compliance. Confirm details with the school before you enroll.</p>
+  <p style="font-size:11px;opacity:.65;max-width:640px;margin:0 auto 8px;">Seeking Aesthetics is a directory of aesthetics education, not a school. Schools post their own information. Schools are responsible for verifying their own licensing, scope of practice and compliance. Confirm details with the school before you enroll.</p>
   <p>© 2026 Seeking Aesthetics. All rights reserved.</p>
   <p>Built for Utah's aesthetics students and schools.</p>
 </div>
@@ -131,9 +163,10 @@
 wireForm("listForm", "https://formspree.io/f/xgawkjeo", f => {
   if (!f.school_name.value.trim()) return "Enter your school or business name.";
   if (!f.city.value.trim()) return "Enter your city.";
+  if (!needEmail(f, "admissions_email")) return "Enter the admissions email where student inquiries should go.";
   if (!f.contact_name.value.trim()) return "Enter your name.";
-  if (!needEmail(f)) return "Enter your work email, like you@yourschool.com.";
-  if (!f.confirms_authorized.checked) return "Tick the box to confirm you can represent this school.";
+  if (!needEmail(f)) return "Enter your email, like you@yourschool.com.";
+  if (!f.confirms_authorized.checked) return "Check the box to confirm you can represent this school.";
   return "";
 });</script>
 </body>

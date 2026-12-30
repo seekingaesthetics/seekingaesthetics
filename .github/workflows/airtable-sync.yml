@@ -12,6 +12,7 @@ on:
     paths:
       - .github/workflows/airtable-sync.yml
       - scripts/build_schools.py
+      - school.html
 
 permissions:
   contents: write
@@ -43,7 +44,7 @@ jobs:
       - name: Save changes to the site
         run: |
           git add data/schools.json
-          git add -A img/schools 2>/dev/null || true
+          git add -A img/schools schools sitemap.xml 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "No changes since the last update."
             exit 0

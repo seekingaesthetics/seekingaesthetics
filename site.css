@@ -306,3 +306,23 @@ table.cmp{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
 /* Request info: 18+ question */
 .ask18{border:0;padding:0;margin:0;flex-direction:row;flex-wrap:wrap;gap:6px 18px}
 .ask18 legend{font-size:12px;font-weight:600;color:var(--plum);padding:0;margin-bottom:4px;width:100%}
+/* Correction or removal link under every listing */
+.fixlink{margin:4px 0 0;font-size:13px}
+.fixlink a{color:var(--ebony)}
+/* For Schools page */
+.sh{margin:0 0 14px;font-family:var(--display);font-size:clamp(26px,5vw,34px);font-weight:600;color:var(--plum)}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.why > div{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff;display:flex;flex-direction:column;gap:6px}
+.why b{font-size:16px;color:var(--plum)}
+.why span{font-size:14px;color:var(--ebony);line-height:1.5}
+.report .muted{margin:0 0 14px;max-width:60ch}
+.rcard{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;max-width:720px}
+.rhead{background:var(--plum);color:#fff;padding:14px 18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px}
+.rhead span{opacity:.8;font-size:13px}
+.rstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:1px;background:var(--line)}
+.rstats div{background:#fff;padding:16px 18px;display:flex;flex-direction:column}
+.rstats strong{font-family:var(--display);font-size:34px;line-height:1;color:var(--plum)}
+.rstats span{font-size:13px;color:var(--ebony);margin-top:4px}
+.rrows div{display:flex;justify-content:space-between;gap:12px;padding:12px 18px;border-top:1px solid var(--line);font-size:14px}
+.rrows span{color:var(--ebony)}
+.rrows b{text-align:right}
