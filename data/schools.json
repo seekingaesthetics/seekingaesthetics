@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "generated": "2026-12-05",
+  "generated": "2026-12-30",
   "schools": [
     {
       "id": "recptYT1DWjvc7wvg",
@@ -10,15 +10,16 @@
       "state": "UT",
       "listing": "free",
       "formats": [
-        "In person"
+        "In person",
+        "Hybrid"
       ],
       "website": "https://www.acaydia.edu/",
       "programs": [
         {
-          "name": "Esthetics"
+          "name": "Master Medical Esthetics"
         },
         {
-          "name": "Master Esthetics"
+          "name": "Nail Tech"
         }
       ]
     }
