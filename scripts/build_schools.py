@@ -200,7 +200,7 @@ for s in out:
         fh.write(page)
 print(f"Wrote {len(out)} school pages.")
 
-main_pages = ["", "schools.html", "academy-inquiry.html", "about.html", "contact.html", "articles.html", "careers.html"]
+main_pages = ["", "schools.html", "academy-inquiry.html", "about.html", "contact.html", "articles.html", "medical-training.html", "careers.html"]
 today = date.today().isoformat()
 urls = [f"{SITE}/{p}" for p in main_pages] + [f"{SITE}/{PAGES_DIR}/{s['slug']}/" for s in out]
 with open("sitemap.xml", "w", encoding="utf-8") as fh:
