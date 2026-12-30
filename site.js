@@ -252,9 +252,24 @@ async function initResults() {
     $("#trayGo").disabled = ids.length < 2;
     $("#trayGo").textContent = ids.length < 2 ? "Pick 1 more" : `Compare ${ids.length}`;
   }
-  function openCompare() {
+  function openCompare(fromNav) {
     const rows = getCompare().map(byId).filter(Boolean);
-    if (rows.length < 2) return;
+    if (rows.length < 2) {
+      // The menu's Compare link lands here: explain how comparing works instead of doing nothing.
+      if (fromNav !== true) return;
+      const featured = data.schools.filter(isPaid).length;
+      $("#cmpBody").innerHTML = `<div class="cmp-empty">${
+        featured < 2
+          ? `<p><b>Side-by-side comparison opens as featured schools join.</b></p><p>Featured schools share tuition, hours, schedules and start dates, so you can compare them here. For now, browse every Utah school below.</p>`
+          : rows.length === 1
+            ? `<p><b>You've picked 1 school.</b></p><p>Tap <b>Compare</b> on one or two more featured schools to see them side by side.</p>`
+            : `<p><b>Pick 2 or 3 schools to compare.</b></p><p>Tap <b>Compare</b> on any featured school's card or page. They'll line up here side by side: tuition, length, next start, format and aid.</p>`
+      }<button class="btn" type="button" id="cmpBrowse">Browse schools</button></div>`;
+      $("#cmpBrowse").addEventListener("click", () => { $("#cmpSheet").hidden = true; });
+      $("#cmpSheet").hidden = false;
+      $("#cmpClose").focus();
+      return;
+    }
     const line = (label, f) => `<tr><th scope="row">${label}</th>${rows.map(s => `<td>${esc(f(s))}</td>`).join("")}</tr>`;
     $("#cmpBody").innerHTML = `<table class="cmp">
       <thead><tr><th scope="row"></th>${rows.map(s => `<td>${(s.photos || [])[0] ? `<img src="${esc(s.photos[0])}" alt="">` : ""}<b>${esc(s.name)}</b></td>`).join("")}</tr></thead>
@@ -282,7 +297,12 @@ async function initResults() {
   document.addEventListener("keydown", e => { if (e.key === "Escape") $("#cmpSheet").hidden = true; });
 
   render();
-  if (location.hash === "#compare") openCompare();
+  // The menu's Compare link: works on arrival and when already on this page
+  if (location.hash === "#compare") openCompare(true);
+  window.addEventListener("hashchange", () => { if (location.hash === "#compare") openCompare(true); });
+  document.addEventListener("click", e => {
+    if (e.target.closest('a[href="schools.html#compare"]') && location.hash === "#compare") { e.preventDefault(); openCompare(true); }
+  });
 }
 
 /* =========================================================
@@ -634,6 +654,12 @@ function prefillContact() {
   if (msg && !msg.value) msg.value = `Listing: ${school}\nPlease correct or remove: `;
   if (subj) subj.value = `Correction or removal: ${school}`;
 }
+
+/* Count clicks on the Medical Training tab (GA4 event: medical_training_click) */
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href="medical-training.html"]');
+  if (a) track("medical_training_click", null, { link_location: a.closest("nav") ? "menu" : "page" });
+});
 
 /* Claim links carry the school name into the list-your-school form */
 function prefillClaim() {
