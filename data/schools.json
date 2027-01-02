@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "generated": "2026-12-30",
+  "generated": "2027-01-02",
   "schools": [
     {
       "id": "rec0Xs7nf0TO7eYkW",
@@ -216,7 +216,7 @@
       "id": "recbyMHFxoF9QemTX",
       "slug": "skin-science-institute",
       "name": "Skin Science Institute",
-      "city": "Sandy, Orem",
+      "city": "South Jordan, Orem",
       "state": "UT",
       "listing": "free",
       "formats": [
@@ -263,7 +263,7 @@
       "formats": [
         "In person"
       ],
-      "website": "https://btech.edu/?p=19196",
+      "website": "https://btech.edu/master-esthetician/",
       "programs": [
         {
           "name": "Master Esthetics"
@@ -301,7 +301,7 @@
         "In person",
         "Hybrid"
       ],
-      "website": "https://collectivacademy.com",
+      "website": "https://collectivacademy.com/location/sandy/",
       "programs": [
         {
           "name": "Esthetics"
@@ -408,7 +408,7 @@
         "In person",
         "Hybrid"
       ],
-      "website": "https://avalon.edu/location/layton-ut",
+      "website": "https://avalon.edu/layton-ut/",
       "programs": [
         {
           "name": "Master Esthetics"
@@ -425,7 +425,7 @@
       "formats": [
         "In person"
       ],
-      "website": "https://avedainspiregreatness.com",
+      "website": "https://avedainspiregreatness.com/provo-campus/",
       "programs": [
         {
           "name": "Master Esthetics"
@@ -469,13 +469,13 @@
       "id": "recuy4dZiwXVeshQW",
       "slug": "pl-beauty-academy-spanish",
       "name": "PL Beauty Academy (Spanish)",
-      "city": "West Valley City",
+      "city": "Taylorsville",
       "state": "UT",
       "listing": "free",
       "formats": [
         "In person"
       ],
-      "website": "https://plbeautyacademy.com",
+      "website": "https://usa.plbeautyacademy.com/",
       "programs": [
         {
           "name": "Lash and Brow"
